@@ -1,0 +1,56 @@
+--- debug.c	2017-03-20 05:13:57.509557712 +0000
++++ debug_with_fix.c	2017-03-14 10:00:16.044449659 +0000
+@@ -816,7 +816,53 @@
+         (unsigned long) uc->uc_mcontext.gregs[18]
+     );
+     logStackContent((void**)uc->uc_mcontext.gregs[15]);
++    #elif defined(__aarch64__)
++    /* Linux aarch64 */
++    serverLog(LL_WARNING,
++    "\n"
++    "X0 :%016lx X1 :%016lx\nX2 :%016lx X3 :%016lx\n"
++    "X4 :%016lx X5 :%016lx\nX6 :%016lx X7 :%016lx\n"
++    "X8 :%016lx X9 :%016lx\nX10:%016lx X11:%016lx\n"
++    "X12:%016lx X13:%016lx\nX14:%016lx X15:%016lx\n"
++    "X16:%016lx X17:%016lx\nX18:%016lx X19:%016lx\n"
++    "X20:%016lx X21:%016lx\nX22:%016lx X23:%016lx\n"
++    "X24:%016lx X25:%016lx\nX26:%016lx X27:%016lx\n"
++    "X28:%016lx X29:%016lx\nX30:%016lx",
++        (unsigned long) uc->uc_mcontext.regs[0],
++        (unsigned long) uc->uc_mcontext.regs[1],
++        (unsigned long) uc->uc_mcontext.regs[2],
++        (unsigned long) uc->uc_mcontext.regs[3],
++        (unsigned long) uc->uc_mcontext.regs[4],
++        (unsigned long) uc->uc_mcontext.regs[5],
++        (unsigned long) uc->uc_mcontext.regs[6],
++        (unsigned long) uc->uc_mcontext.regs[7],
++        (unsigned long) uc->uc_mcontext.regs[8],
++        (unsigned long) uc->uc_mcontext.regs[9],
++        (unsigned long) uc->uc_mcontext.regs[10],
++        (unsigned long) uc->uc_mcontext.regs[11],
++        (unsigned long) uc->uc_mcontext.regs[12],
++        (unsigned long) uc->uc_mcontext.regs[13],
++        (unsigned long) uc->uc_mcontext.regs[14],
++        (unsigned long) uc->uc_mcontext.regs[15],
++        (unsigned long) uc->uc_mcontext.regs[16],
++        (unsigned long) uc->uc_mcontext.regs[17],
++        (unsigned long) uc->uc_mcontext.regs[18],
++        (unsigned long) uc->uc_mcontext.regs[19],
++        (unsigned long) uc->uc_mcontext.regs[20],
++        (unsigned long) uc->uc_mcontext.regs[21],
++        (unsigned long) uc->uc_mcontext.regs[22],
++        (unsigned long) uc->uc_mcontext.regs[23],
++        (unsigned long) uc->uc_mcontext.regs[24],
++        (unsigned long) uc->uc_mcontext.regs[25],
++        (unsigned long) uc->uc_mcontext.regs[26],
++        (unsigned long) uc->uc_mcontext.regs[27],
++        (unsigned long) uc->uc_mcontext.regs[28],
++        (unsigned long) uc->uc_mcontext.regs[29],
++        (unsigned long) uc->uc_mcontext.regs[30]
++    );
++    logStackContent((void**)uc->uc_mcontext.sp);
+     #endif
++
+ #else
+     serverLog(LL_WARNING,
+         "  Dumping of registers not supported for this OS/arch");
