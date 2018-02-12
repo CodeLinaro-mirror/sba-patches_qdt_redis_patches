@@ -1,0 +1,11 @@
+--- src/Makefile	2018-02-02 16:39:14.000000000 +0000
++++ src/Makefile_fix	2018-02-12 17:46:21.781918199 +0000
+@@ -39,7 +39,7 @@
+ endif
+ 
+ # To get ARM stack traces if Redis crashes we need a special C flag.
+-ifneq (,$(findstring armv,$(uname_M)))
++ifneq (,$(filter armv aarch64,$(uname_M)))
+         CFLAGS+=-funwind-tables
+ endif
+ 

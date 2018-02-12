@@ -1,0 +1,11 @@
+--- src/debug.c	2018-02-02 16:39:14.000000000 +0000
++++ src/debug.c_fix	2018-02-12 17:47:42.715768109 +0000
+@@ -691,6 +691,8 @@
+     return (void*) uc->uc_mcontext.sc_ip;
+     #elif defined(__arm__) /* Linux ARM */
+     return (void*) uc->uc_mcontext.arm_pc;
++    #elif defined(__aarch64__) /* Linux ARM 64bit */
++    return (void*) uc->uc_mcontext.pc;
+     #endif
+ #else
+     return NULL;
